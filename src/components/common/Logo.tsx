@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useId } from 'react';
 
 export interface LogoProps {
   variant?: 'light' | 'dark' | 'auto';
@@ -11,9 +11,9 @@ export interface LogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { icon: 30, text: 'text-[15px]', badge: 'text-[10px] px-1.5 py-0.5', sub: 'text-[9px]' },
-  md: { icon: 34, text: 'text-[17px]', badge: 'text-[10px] px-1.5 py-0.5', sub: 'text-[9.5px]' },
-  lg: { icon: 40, text: 'text-xl', badge: 'text-[11px] px-2 py-0.5', sub: 'text-[10px]' },
+  sm: { icon: 32, text: 'text-base', badge: 'text-[9.5px] px-1.5 py-0.5', sub: 'text-[8.5px]' },
+  md: { icon: 38, text: 'text-lg', badge: 'text-[10px] px-2 py-0.5', sub: 'text-[9.5px]' },
+  lg: { icon: 44, text: 'text-xl', badge: 'text-[11px] px-2.5 py-0.5', sub: 'text-[10px]' },
 };
 
 export const Logo: React.FC<LogoProps> = ({
@@ -23,25 +23,43 @@ export const Logo: React.FC<LogoProps> = ({
   className = '',
   iconOnly = false,
 }) => {
+  const uid = useId().replace(/:/g, '');
   const cfg = SIZE_MAP[size];
   const isDark = variant === 'dark';
+  const prismGradId = `thuypd-prism-${uid}`;
 
   const iconElement = (
     <svg
-      viewBox="0 0 36 36"
+      viewBox="0 0 40 40"
       width={cfg.icon}
       height={cfg.icon}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0"
+      className="shrink-0 transition-transform duration-300 group-hover:scale-105"
     >
-      <rect width="36" height="36" rx="9" fill="#533afd" />
-      <path
-        d="M9.5 12.5C9.5 11.3954 10.3954 10.5 11.5 10.5H24.5C25.6046 10.5 26.5 11.3954 26.5 12.5C26.5 13.6046 25.6046 14.5 24.5 14.5H11.5C10.3954 14.5 9.5 13.6046 9.5 12.5Z"
-        fill="#ffffff"
+      <defs>
+        <linearGradient id={prismGradId} x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={isDark ? '#6366f1' : '#533afd'} />
+          <stop offset="60%" stopColor="#4434d4" />
+          <stop offset="100%" stopColor={isDark ? '#4434d4' : '#2e2b8c'} />
+        </linearGradient>
+      </defs>
+
+      <rect width="40" height="40" rx="11" fill={`url(#${prismGradId})`} />
+      <rect
+        x="0.6"
+        y="0.6"
+        width="38.8"
+        height="38.8"
+        rx="10.4"
+        stroke="#ffffff"
+        strokeOpacity={isDark ? 0.22 : 0.18}
+        strokeWidth="1.2"
       />
-      <rect x="16" y="14.5" width="4" height="12.5" rx="2" fill="#ffffff" />
-      <circle cx="24.5" cy="24.5" r="2.2" fill="#a5b4fc" />
+
+      {/* Spark T-Prism Mark */}
+      <path d="M10 13.5L20 9.5L30 13.5L27 17H13L10 13.5Z" fill="#ffffff" />
+      <path d="M17.5 17H22.5V29L20 31L17.5 29V17Z" fill="#ffffff" />
     </svg>
   );
 
@@ -54,19 +72,20 @@ export const Logo: React.FC<LogoProps> = ({
   }
 
   return (
-    <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+    <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none ${className}`}>
       {iconElement}
+
       <div className="flex flex-col justify-center text-left leading-tight">
         <div className="flex items-center gap-1.5">
           <span
-            className={`font-bold tracking-tight ${cfg.text} ${
+            className={`font-extrabold tracking-tight font-sans ${cfg.text} ${
               isDark ? 'text-white' : 'text-[#0d253d]'
             }`}
           >
             THUYPD
           </span>
           <span
-            className={`font-mono font-semibold rounded border leading-none ${cfg.badge} ${
+            className={`font-mono font-bold tracking-wide rounded-md border leading-none ${cfg.badge} ${
               isDark
                 ? 'bg-[#533afd]/20 text-indigo-300 border-[#533afd]/40'
                 : 'bg-[#eef2ff] text-[#4434d4] border-[#c7d2fe]'
@@ -76,7 +95,7 @@ export const Logo: React.FC<LogoProps> = ({
           </span>
         </div>
         <span
-          className={`font-medium tracking-wide mt-0.5 ${cfg.sub} ${
+          className={`font-semibold tracking-wider uppercase mt-0.5 ${cfg.sub} ${
             isDark ? 'text-slate-400' : 'text-[#64748d]'
           }`}
         >

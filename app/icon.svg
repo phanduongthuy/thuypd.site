@@ -1,38 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
   <defs>
-    <!-- Brand Primary Gradient -->
-    <linearGradient id="fav-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#006398" />
-      <stop offset="100%" stop-color="#00476e" />
-    </linearGradient>
-
-    <!-- Accent Cyan Gradient -->
-    <linearGradient id="fav-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5bb8fe" />
-      <stop offset="100%" stop-color="#2292d4" />
+    <linearGradient id="fav-prism" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#533afd" />
+      <stop offset="60%" stop-color="#4434d4" />
+      <stop offset="100%" stop-color="#2e2b8c" />
     </linearGradient>
   </defs>
 
-  <!-- Squircle Base with Soft Border -->
-  <rect width="32" height="32" rx="8" fill="url(#fav-bg)" />
-  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#5bb8fe" stroke-opacity="0.35" stroke-width="1" />
+  <rect width="32" height="32" rx="8.5" fill="url(#fav-prism)" />
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" stroke="#a5b4fc" stroke-opacity="0.3" stroke-width="1" />
 
-  <!-- Monogram T Design -->
-  <!-- Top Horizontal Bar -->
-  <rect x="6" y="7" width="20" height="5" rx="2.5" fill="#ffffff" />
-
-  <!-- Stem Pillar with Smooth Curve -->
-  <path
-    d="M13.5 10.5H18.5V21C18.5 23.4853 16.4853 25.5 14 25.5C13.4477 25.5 13 25.0523 13 24.5V11C13 10.7239 13.2239 10.5 13.5 10.5Z"
-    fill="#ffffff"
-  />
-
-  <!-- Dynamic Tech Wing Accent -->
-  <path
-    d="M18.5 10.5H21C22.6569 10.5 24 11.8431 24 13.5V16C24 16.8284 23.3284 17.5 22.5 17.5C21.6716 17.5 21 16.8284 21 16V13.5C21 13.2239 20.7761 13 20.5 13H18.5V10.5Z"
-    fill="url(#fav-cyan)"
-  />
-
-  <!-- High-contrast Brand Dot -->
-  <circle cx="23.5" cy="9.5" r="1.2" fill="#5bb8fe" />
+  <!-- Spark T-Prism Mark -->
+  <path d="M8 10.8L16 7.6L24 10.8L21.6 13.6H10.4L8 10.8Z" fill="#ffffff" />
+  <path d="M14 13.6H18V23.2L16 24.8L14 23.2V13.6Z" fill="#ffffff" />
 </svg>
