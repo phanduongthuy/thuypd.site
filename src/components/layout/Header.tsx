@@ -7,6 +7,7 @@ import { primaryNavItems } from '../../config/navigation.config';
 import { useSettings } from '../../features/settings/hooks/useSettings';
 import { useLandingConfig } from '../../features/landing/context/LandingConfigContext';
 import { Logo } from '../common/Logo';
+import { ScrollProgressBar } from '../motion/MotionPrimitives';
 
 export interface HeaderProps {
   onOpenQuoteModal?: () => void;
@@ -100,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
           <Logo size="sm" />
         </a>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
           {navItems.map((item) => {
             const isActive = activeHref === item.href;
             return (
@@ -108,13 +109,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
                 key={item.id}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                className={`relative px-3.5 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-[#533afd] bg-[#eef2ff]'
-                    : 'text-[#273951] hover:text-[#0d253d] hover:bg-[#f6f9fc]'
+                    ? 'text-[#4434d4]'
+                    : 'text-[#273951] hover:text-[#0d253d]'
                 }`}
               >
-                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="header-active-nav"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[#eef2ff] -z-10"
+                  />
+                )}
+                <span>{item.label}</span>
               </a>
             );
           })}
@@ -135,26 +143,26 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
             <button
               type="button"
               onClick={onOpenQuoteModal}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] text-white text-sm font-medium transition-colors cursor-pointer"
+              className="group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] text-white text-sm font-medium transition-colors cursor-pointer"
             >
               <span>{ctaText}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
           ) : (
             <a
               href={ctaLink}
               onClick={(e) => handleNavClick(e, ctaLink)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] text-white text-sm font-medium transition-colors"
+              className="group hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] text-white text-sm font-medium transition-colors"
             >
               <span>{ctaText}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
           )}
 
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-[#0d253d] hover:bg-[#f6f9fc] transition-colors"
+            className="lg:hidden p-2 rounded-lg text-[#0d253d] hover:bg-[#f6f9fc] transition-colors"
             aria-label={isMobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -169,7 +177,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.18 }}
-            className="md:hidden bg-white border-b border-[#e3e8ee] overflow-hidden"
+            className="lg:hidden bg-white border-b border-[#e3e8ee] overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1">
               {navItems.map((item) => (
@@ -203,6 +211,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal }) => {
           </motion.div>
         )}
       </AnimatePresence>
+      <ScrollProgressBar className="absolute bottom-0 left-0 right-0" />
     </header>
   );
 };

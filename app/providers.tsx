@@ -2,6 +2,7 @@
 
 import React, { ReactNode, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'motion/react';
 import { LandingConfigProvider } from '@/src/features/landing/context/LandingConfigContext';
 import { LandingPageConfig } from '@/src/types/landingConfig.types';
 
@@ -34,9 +35,11 @@ export function Providers({ children, initialConfig, initialSettings }: Provider
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LandingConfigProvider initialConfig={initialConfig}>
-        {children}
-      </LandingConfigProvider>
+      <MotionConfig reducedMotion="user">
+        <LandingConfigProvider initialConfig={initialConfig}>
+          {children}
+        </LandingConfigProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

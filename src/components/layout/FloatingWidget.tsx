@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { PhoneCall, ArrowUp, MessageCircle } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useSettings } from '../../features/settings/hooks/useSettings';
+import { STRIPE_EASE } from '../motion/MotionPrimitives';
 
 export const FloatingWidget: React.FC = () => {
   const { settings } = useSettings();
@@ -21,37 +23,54 @@ export const FloatingWidget: React.FC = () => {
   return (
     <>
       <div className="hidden sm:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5">
-        {showScrollTop && (
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Lên đầu trang"
-            className="w-10 h-10 rounded-full bg-white border border-[#e3e8ee] shadow-stripe text-[#0d253d] hover:border-[#533afd] hover:text-[#533afd] flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
-        )}
+        <AnimatePresence>
+          {showScrollTop && (
+            <motion.button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Lên đầu trang"
+              initial={{ opacity: 0, y: 10, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.9 }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ duration: 0.2, ease: STRIPE_EASE }}
+              className="w-10 h-10 rounded-full bg-white border border-[#e3e8ee] shadow-stripe text-[#0d253d] hover:border-[#533afd] hover:text-[#533afd] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </motion.button>
+          )}
+        </AnimatePresence>
 
-        <div className="flex items-center gap-2 p-1.5 rounded-full bg-white border border-[#e3e8ee] shadow-stripe-lg">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.35, ease: STRIPE_EASE }}
+          className="flex items-center gap-2 p-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#e3e8ee] shadow-stripe-lg"
+        >
           {settings.zaloUrl && (
-            <a
+            <motion.a
               href={settings.zaloUrl}
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#eef2ff] hover:bg-[#e0e7ff] text-[#4434d4] text-xs font-semibold transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Chat Zalo</span>
-            </a>
+            </motion.a>
           )}
-          <a
+          <motion.a
             href={`tel:${settings.hotlineRaw || settings.hotline.replace(/\D/g, '')}`}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#533afd] hover:bg-[#4434d4] text-white text-xs font-semibold transition-colors tabular-nums"
           >
             <PhoneCall className="w-3.5 h-3.5" />
             <span>{settings.hotline}</span>
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </div>
 
       {/* Mobile bottom action bar */}

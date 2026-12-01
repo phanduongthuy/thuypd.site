@@ -18,6 +18,8 @@ import { useSettings } from '../../features/settings/hooks/useSettings';
 import { useLandingConfig } from '../../features/landing/context/LandingConfigContext';
 import { ContactSectionContent } from '../../types/landingConfig.types';
 import { formatPriceWithVND } from '../../core/utils/formatters';
+import { motion, AnimatePresence } from 'motion/react';
+import { Reveal, STRIPE_EASE } from '../motion/MotionPrimitives';
 
 export interface ContactSectionProps {
   content: ContactSectionContent;
@@ -128,7 +130,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Direct Channels & Commitments */}
-          <div className="lg:col-span-5 space-y-6">
+          <Reveal className="lg:col-span-5 space-y-6">
             <div>
               {content.badge && (
                 <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#533afd] mb-2">
@@ -147,9 +149,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               {settings.hotline && (
                 <a
                   href={`tel:${settings.hotlineRaw || settings.hotline.replace(/\D/g, '')}`}
-                  className="flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#e3e8ee] hover:border-[#533afd]/40 transition-colors"
+                  className="group flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#e3e8ee] hover:border-[#533afd]/40 hover:-translate-y-0.5 hover:shadow-stripe transition-all duration-200"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#eef2ff] text-[#533afd] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#eef2ff] text-[#533afd] group-hover:bg-[#533afd] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                     <PhoneCall className="w-4 h-4" />
                   </div>
                   <div>
@@ -166,9 +168,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   href={settings.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#e3e8ee] hover:border-[#533afd]/40 transition-colors"
+                  className="group flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#e3e8ee] hover:border-[#533afd]/40 hover:-translate-y-0.5 hover:shadow-stripe transition-all duration-200"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#eef2ff] text-[#533afd] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#eef2ff] text-[#533afd] group-hover:bg-[#533afd] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                     <MessageCircle className="w-4 h-4" />
                   </div>
                   <div>
@@ -183,9 +185,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               {settings.contactEmail && (
                 <a
                   href={`mailto:${settings.contactEmail}`}
-                  className="flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#e3e8ee] hover:border-[#533afd]/40 transition-colors"
+                  className="group flex items-center gap-3.5 p-4 rounded-xl bg-white border border-[#e3e8ee] hover:border-[#533afd]/40 hover:-translate-y-0.5 hover:shadow-stripe transition-all duration-200"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#eef2ff] text-[#533afd] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#eef2ff] text-[#533afd] group-hover:bg-[#533afd] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -206,10 +208,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Right Column: Clean Quote Form */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.1} className="lg:col-span-7">
             <div className="stripe-card rounded-2xl p-6 sm:p-8">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -274,10 +276,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <label className="text-xs font-semibold text-[#0d253d]">
                       Loại hình website
                     </label>
-                    <select
-                      {...register('websiteType')}
-                      className="w-full h-11 px-3.5 rounded-lg bg-white text-[#0d253d] text-sm border border-[#a8c3de] focus:border-[#533afd] focus:outline-none"
-                    >
+                      <select
+                        {...register('websiteType')}
+                        className="w-full h-11 px-3.5 py-2 rounded-lg bg-white text-[#0d253d] text-sm leading-normal border border-[#a8c3de] focus:border-[#533afd] focus:outline-none"
+                      >
                       <option value="Website Giới Thiệu Doanh Nghiệp">
                         Website Giới Thiệu Doanh Nghiệp
                       </option>
@@ -305,7 +307,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </label>
                   <select
                     {...register('budgetTier')}
-                    className="w-full h-11 px-3.5 rounded-lg bg-white text-[#0d253d] text-sm border border-[#a8c3de] focus:border-[#533afd] focus:outline-none font-medium"
+                    className="w-full h-11 px-3.5 py-2 rounded-lg bg-white text-[#0d253d] text-sm leading-normal border border-[#a8c3de] focus:border-[#533afd] focus:outline-none font-medium"
                   >
                     {planOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -327,31 +329,47 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   />
                 </div>
 
-                {isSuccess && (
-                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="font-semibold">Đã tiếp nhận yêu cầu!</strong> Chúng tôi sẽ
-                      liên hệ tư vấn qua Zalo / Điện thoại trong vòng 15 phút.
-                    </div>
-                  </div>
-                )}
+                <AnimatePresence mode="wait">
+                  {isSuccess && (
+                    <motion.div
+                      key="quote-success"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.24, ease: STRIPE_EASE }}
+                      className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-start gap-2.5"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="font-semibold">Đã tiếp nhận yêu cầu!</strong> Chúng tôi sẽ
+                        liên hệ tư vấn qua Zalo / Điện thoại trong vòng 15 phút.
+                      </div>
+                    </motion.div>
+                  )}
 
-                {isError && (
-                  <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="font-semibold">Chưa thể gửi yêu cầu:</strong>{' '}
-                      {(error as Error)?.message ||
-                        'Vui lòng kiểm tra kết nối hoặc liên hệ trực tiếp qua Hotline/Zalo.'}
-                    </div>
-                  </div>
-                )}
+                  {isError && (
+                    <motion.div
+                      key="quote-error"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.24, ease: STRIPE_EASE }}
+                      className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm flex items-start gap-2.5"
+                    >
+                      <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="font-semibold">Chưa thể gửi yêu cầu:</strong>{' '}
+                        {(error as Error)?.message ||
+                          'Vui lòng kiểm tra kết nối hoặc liên hệ trực tiếp qua Hotline/Zalo.'}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 <button
                   type="submit"
                   disabled={isPending || isSubmitting}
-                  className="w-full h-11 rounded-full bg-[#533afd] hover:bg-[#4434d4] active:bg-[#2e2b8c] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-70"
+                  className="w-full h-11 rounded-full bg-[#533afd] hover:bg-[#4434d4] active:scale-[0.99] active:bg-[#2e2b8c] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-70"
                 >
                   {isPending || isSubmitting ? (
                     <>
@@ -367,7 +385,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </button>
               </form>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

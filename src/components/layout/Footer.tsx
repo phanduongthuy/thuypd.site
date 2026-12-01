@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-white border-t border-[#e3e8ee] text-[#273951]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:pb-32">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-4 space-y-4">
             <Logo size="md" />

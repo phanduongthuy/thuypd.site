@@ -9,7 +9,9 @@ import { Eye } from 'lucide-react';
 
 function LivePreviewApp() {
   const [selectedBudgetTier, setSelectedBudgetTier] = useState<string>('');
-  const [selectedWebsiteType, setSelectedWebsiteType] = useState<string>('Website Doanh Nghiệp');
+  const [selectedWebsiteType, setSelectedWebsiteType] = useState<string>(
+    'Website Giới Thiệu Doanh Nghiệp'
+  );
   const [selectedNotes, setSelectedNotes] = useState<string>('');
 
   const handleSelectPlan = (planName: string, budgetTier: string) => {

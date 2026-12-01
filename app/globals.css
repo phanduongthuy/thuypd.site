@@ -49,13 +49,84 @@
 }
 
 /* Stripe-inspired atmospheric gradient mesh for Hero */
+@keyframes stripeMeshDrift {
+  0%, 100% {
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+  50% {
+    background-position: 4% 6%, -4% 4%, 3% -3%, -5% 4%;
+  }
+}
+
 .stripe-hero-mesh {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 75% 55% at 85% 5%, rgba(83, 58, 253, 0.12), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 15% 15%, rgba(14, 165, 233, 0.11), transparent 55%),
+    radial-gradient(ellipse 75% 55% at 85% 5%, rgba(83, 58, 253, 0.14), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 15% 15%, rgba(14, 165, 233, 0.12), transparent 55%),
     radial-gradient(ellipse 50% 40% at 55% 0%, rgba(234, 34, 97, 0.06), transparent 55%),
     radial-gradient(ellipse 45% 40% at 90% 45%, rgba(245, 233, 212, 0.55), transparent 60%);
+  background-size: 112% 112%;
+  animation: stripeMeshDrift 18s ease-in-out infinite;
+}
+
+.stripe-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(13, 37, 61, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 37, 61, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.stripe-spotlight-card {
+  position: relative;
+}
+
+.stripe-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--spot-x, -200px) var(--spot-y, -200px),
+    rgba(83, 58, 253, 0.075),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.stripe-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes stripeSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.stripe-shimmer-text {
+  background-image: linear-gradient(110deg, #533afd 0%, #4434d4 35%, #0ea5e9 65%, #533afd 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: stripeSheen 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripe-hero-mesh,
+  .stripe-shimmer-text {
+    animation: none;
+  }
 }
 
 .stripe-card {

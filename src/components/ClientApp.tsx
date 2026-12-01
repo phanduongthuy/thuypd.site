@@ -12,7 +12,9 @@ export function ClientApp() {
   const isFooterVisible = config?.footer?.enabled !== false && config?.footer?.isVisible !== false;
 
   const [selectedBudgetTier, setSelectedBudgetTier] = useState<string>('');
-  const [selectedWebsiteType, setSelectedWebsiteType] = useState<string>('Website Doanh Nghiệp');
+  const [selectedWebsiteType, setSelectedWebsiteType] = useState<string>(
+    'Website Giới Thiệu Doanh Nghiệp'
+  );
   const [selectedNotes, setSelectedNotes] = useState<string>('');
 
   const handleSelectPlan = (planName: string, budgetTier: string) => {
